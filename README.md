@@ -24,6 +24,8 @@ All Python packages needed are listed in [requirements.txt](requirements.txt) an
 
 On RTX 50-series (Blackwell) GPUs, use `cu128` instead of `cu126`.
 
+`torch==2.11.0` has wheels for Linux (glibc 2.28+), Windows and Apple Silicon macOS only; Intel Macs and older Linux distributions are not supported.
+
 ### Usage
 
 All source code used to generate the results and figures in the paper are in the `src` folder. The data used in this paper is automatically downloaded, processed, and stored in the `data` folder.
