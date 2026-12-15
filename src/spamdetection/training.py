@@ -118,6 +118,8 @@ def get_trainer(model, dataset, tokenizer=None):
             num_iterations=20,
             num_epochs=3,
         )
+        # setfit>=1 builds every training pair up front unless max_steps caps it
+        trainer.args.max_steps = 3 * 2 * 20 * len(dataset["train"]) // 16
         return trainer
 
     elif "T5" in type(model).__name__ or "FLAN" in type(model).__name__:
