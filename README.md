@@ -14,13 +14,13 @@ This paper investigates the effectiveness of large language models (LLMs) in ema
 
 ### Installation
 
-All Python packages needed are listed in [requirements.txt](requirements.txt). You can install them with the following commands:
+All Python packages needed are listed in [requirements.txt](requirements.txt) and need Python 3.10 (`catboost==1.1.1` has no newer wheels). You can install them with the following commands:
 
     git clone https://github.com/jpmorganchase/llm-email-spam-detection.git
     cd llm-email-spam-detection
-    python -m venv venv
+    python3.10 -m venv venv
     source venv/bin/activate
-    pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu116
+    pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu126
 
 ### Usage
 
