@@ -36,6 +36,7 @@ from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.model_selection import cross_validate
 
 import copy
+import math
 import time
 import pandas as pd
 import pickle
@@ -118,6 +119,11 @@ def get_trainer(model, dataset, tokenizer=None):
             num_iterations=20,
             num_epochs=3,
         )
+        # setfit>=1 builds every training pair up front unless max_steps caps it
+        trainer.args.max_steps = 3 * math.ceil(
+            2 * 20 * len(dataset["train"]) / (16 * max(1, torch.cuda.device_count()))
+        )
+        trainer.args.save_strategy = "no"
         return trainer
 
     elif "T5" in type(model).__name__ or "FLAN" in type(model).__name__:
@@ -154,7 +160,7 @@ def get_trainer(model, dataset, tokenizer=None):
             num_train_epochs=5,
             predict_with_generate=True,
             fp16=False,
-            evaluation_strategy="epoch",
+            eval_strategy="epoch",
             save_strategy="epoch",
             load_best_model_at_end=True,
             save_total_limit=5,
@@ -178,7 +184,7 @@ def get_trainer(model, dataset, tokenizer=None):
             per_device_eval_batch_size=8,
             learning_rate=5e-5,
             num_train_epochs=10,
-            evaluation_strategy="epoch",
+            eval_strategy="epoch",
             save_strategy="epoch",
             load_best_model_at_end=True,
             save_total_limit=10,
