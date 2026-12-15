@@ -22,6 +22,8 @@ All Python packages needed are listed in [requirements.txt](requirements.txt) an
     source venv/bin/activate
     pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu126
 
+On RTX 50-series (Blackwell) GPUs, use `cu128` instead of `cu126`.
+
 ### Usage
 
 All source code used to generate the results and figures in the paper are in the `src` folder. The data used in this paper is automatically downloaded, processed, and stored in the `data` folder.
