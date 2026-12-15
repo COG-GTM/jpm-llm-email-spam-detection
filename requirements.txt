@@ -13,3 +13,4 @@ transformers==5.10.0
 datasets==5.0.1
 evaluate==0.4.6
 setfit==1.2.0
+fsspec==2026.6.0
