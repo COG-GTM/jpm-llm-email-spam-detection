@@ -123,6 +123,7 @@ def get_trainer(model, dataset, tokenizer=None):
         trainer.args.max_steps = 3 * math.ceil(
             2 * 20 * len(dataset["train"]) / (16 * max(1, torch.cuda.device_count()))
         )
+        trainer.args.save_strategy = "no"
         return trainer
 
     elif "T5" in type(model).__name__ or "FLAN" in type(model).__name__:
