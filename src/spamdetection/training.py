@@ -36,6 +36,7 @@ from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.model_selection import cross_validate
 
 import copy
+import math
 import time
 import pandas as pd
 import pickle
@@ -119,7 +120,9 @@ def get_trainer(model, dataset, tokenizer=None):
             num_epochs=3,
         )
         # setfit>=1 builds every training pair up front unless max_steps caps it
-        trainer.args.max_steps = 3 * 2 * 20 * len(dataset["train"]) // 16
+        trainer.args.max_steps = 3 * math.ceil(
+            2 * 20 * len(dataset["train"]) / (16 * max(1, torch.cuda.device_count()))
+        )
         return trainer
 
     elif "T5" in type(model).__name__ or "FLAN" in type(model).__name__:
