@@ -22,9 +22,9 @@ All Python packages needed are listed in [requirements.txt](requirements.txt) an
     source venv/bin/activate
     pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu126
 
-On RTX 50-series (Blackwell) GPUs, use `cu128` instead of `cu126`.
+On RTX 50-series (Blackwell) GPUs, use `cu130` instead of `cu126`.
 
-`torch==2.11.0` has wheels for Linux (glibc 2.28+), Windows and Apple Silicon macOS only; Intel Macs and older Linux distributions are not supported.
+`torch==2.13.0` has wheels for Linux (glibc 2.28+), Windows and Apple Silicon macOS only; Intel Macs and older Linux distributions are not supported.
 
 ### Usage
 
